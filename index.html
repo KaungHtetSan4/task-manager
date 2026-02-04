@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TASK.SYS - Task Manager</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Archivo+Black&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>TASK.SYS</h1>
+            <div class="subtitle">BRUTALIST TASK MANAGEMENT PROTOCOL</div>
+        </header>
+
+        <div class="stats">
+            <div class="stat-card">
+                <span class="stat-value" id="totalTasks">0</span>
+                <span class="stat-label">Total Tasks</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-value" id="activeTasks">0</span>
+                <span class="stat-label">Active</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-value" id="completedTasks">0</span>
+                <span class="stat-label">Completed</span>
+            </div>
+        </div>
+
+        <div class="input-section">
+            <div class="input-group">
+                <input type="text" id="taskInput" placeholder="ENTER TASK DESCRIPTION...">
+                <select id="prioritySelect">
+                    <option value="low">LOW</option>
+                    <option value="medium" selected>MEDIUM</option>
+                    <option value="high">HIGH</option>
+                </select>
+                <button onclick="addTask()">ADD</button>
+            </div>
+
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="SEARCH TASKS..." style="width: 100%;">
+            </div>
+
+            <div class="filter-section">
+                <button class="filter-btn active" onclick="filterTasks('all')">ALL</button>
+                <button class="filter-btn" onclick="filterTasks('active')">ACTIVE</button>
+                <button class="filter-btn" onclick="filterTasks('completed')">COMPLETED</button>
+                <button class="filter-btn" onclick="filterTasks('high')">HIGH PRIORITY</button>
+                <button class="filter-btn" onclick="filterTasks('medium')">MEDIUM PRIORITY</button>
+                <button class="filter-btn" onclick="filterTasks('low')">LOW PRIORITY</button>
+            </div>
+        </div>
+
+        <div id="taskList"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
